@@ -419,6 +419,14 @@
   .acc-speakers{padding:0 24px 24px 162px;}
   .acc-static-row + .acc-speakers{padding-top:4px;}
   .acc-speaker-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .acc-talks{margin-top:20px; max-width:760px;}
+  .acc-talks-label{display:block; font-size:10.5px; font-weight:700; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--accent-cyan); font-family:'Montserrat', sans-serif;
+    margin-bottom:9px;}
+  .acc-talks ul{list-style:none; margin:0; padding:0;}
+  .acc-talks li{font-size:13.5px; line-height:1.55; color:var(--text-muted);}
+  .acc-talks li + li{margin-top:8px;}
+  .acc-talks li strong{color:var(--text-primary); font-weight:700;}
   /* The moderator's card gets a row to itself; the speakers start on the next one. */
   .acc-speaker-card.acc-role-moderator + .acc-speaker-card{grid-column-start:1;}
   @media (max-width:1024px){ .acc-speaker-grid{grid-template-columns:repeat(2,1fr);} }
@@ -1554,6 +1562,7 @@ setInterval(updateCountdown, 1000);
 //     bio_en: "First paragraph.\n\nSecond paragraph.",
 //     bio_fr: "Premier paragraphe.\n\nDeuxi\u00e8me paragraphe.",
 //     sessions: ["d1-s3"],                // SPREADSHEET session IDs — see SESSION_ID_MAP
+//     talk_en / talk_fr: ""               // optional one-line summary of the talk
 //     presentation_title: ""              // optional, blank when there is none
 //   }
 //
@@ -1676,6 +1685,8 @@ var SPEAKERS = [
     bio_en: "Noah Henderson has dedicated his career and is passionate about contributing to a just and smooth transition to a cleaner world. As a research analyst with New Economy Canada, he supports the initiative’s work by highlighting the economic opportunities of investment in the clean economy to business and political decision-makers. He previously worked at the International Energy Agency contributing to its authoritative reports.",
     bio_fr: "Noah Henderson a consacré sa carrière à contribuer à une transition juste et harmonieuse vers un monde plus propre, une cause qui le passionne. Analyste de recherche chez New Economy Canada, il soutient le travail de l’initiative en faisant valoir auprès des décideurs économiques et politiques les occasions économiques qu’offre l’investissement dans l’économie propre. Il a auparavant travaillé à l’Agence internationale de l’énergie, où il a contribué à ses rapports de référence.",
     sessions: ["d1-s1"],
+    talk_en: "What businesses and investors need to finance and deliver the build-out.",
+    talk_fr: "Ce dont les entreprises et les investisseurs ont besoin pour financer et réaliser le déploiement des infrastructures.",
     presentation_title: ""
   },
   {
@@ -1693,6 +1704,8 @@ var SPEAKERS = [
     bio_en: "Amara co-leads Dunsky’s modelling practice and leads modelling projects for government and utility clients across North America, including decarbonization pathway assessments, market potential studies and analyses of load growth and distributed energy resource integration. She holds a master’s degree in energy science and technology from EPFL (École polytechnique fédérale de Lausanne) and a bachelor’s degree in chemical engineering from McGill University.",
     bio_fr: "Amara codirige la pratique de modélisation de Dunsky et dirige des projets de modélisation pour des clients gouvernementaux et des services publics partout en Amérique du Nord, notamment des évaluations de trajectoires de décarbonation, des études de potentiel de marché et des analyses de la croissance de la charge et de l’intégration des ressources énergétiques distribuées. Elle est titulaire d’une maîtrise en science et technologie de l’énergie de l’École polytechnique fédérale de Lausanne (EPFL) et d’un baccalauréat en génie chimique de l’Université McGill.",
     sessions: ["d2-s7"],
+    talk_en: "Scenario design, and the gap between tools that guard against overbuilding and the lack of tools that value the risk of underbuilding.",
+    talk_fr: "La conception de scénarios, et le décalage entre les outils qui protègent contre le surdimensionnement et l’absence d’outils qui évaluent le risque de sous-dimensionnement.",
     presentation_title: ""
   },
   {
@@ -1727,6 +1740,8 @@ var SPEAKERS = [
     bio_en: "Bryce is a Director at the Canada Energy Regulator (CER), based in Calgary. He works on the CER’s Energy Futures report, which models long-term energy supply and demand scenarios for Canada.",
     bio_fr: "Bryce est directeur à la Régie de l’énergie du Canada (REC), à Calgary. Il travaille au rapport Avenir énergétique du Canada de la REC, qui modélise des scénarios à long terme de l’offre et de la demande d’énergie au pays.",
     sessions: ["d1-s1"],
+    talk_en: "Energy Futures 2026, the scale and pace of generation and interprovincial transmission the transition requires, and implementation as the binding constraint.",
+    talk_fr: "Avenir énergétique du Canada en 2026 : l’ampleur et le rythme de la production et du transport interprovincial qu’exige la transition, et la mise en œuvre comme contrainte déterminante.",
     presentation_title: ""
   },
   {
@@ -1744,6 +1759,8 @@ var SPEAKERS = [
     bio_en: "Carol McGlogan is the President and CEO of Electro-Federation Canada. Electro-Federation Canada (EFC) is a national, not-for-profit association representing the dynamic electrical and automation industries, contributing to Canada\u2019s net zero future, intelligent buildings, smart infrastructure, and Industry 4.0. Carol joined EFC in April 2017. Prior to this role, Carol spent much of her career in the lighting industry with Philips and Canlyte and had executive responsibilities in marketing, sales and channel management. As President & CEO of EFC, Carol guides the association\u2019s overall strategic vision while overseeing the development of programs and services that help member companies compete, lead and grow. Carol graduated from Wilfrid Laurier University in Waterloo, Ontario with a Bachelor of Business Admin degree.",
     bio_fr: "Carol McGlogan est pr\u00e9sidente-directrice g\u00e9n\u00e9rale d\u2019\u00c9lectro-F\u00e9d\u00e9ration Canada. \u00c9lectro-F\u00e9d\u00e9ration Canada (EFC) est une association nationale sans but lucratif qui repr\u00e9sente les industries dynamiques de l\u2019\u00e9lectricit\u00e9 et de l\u2019automatisation, et qui contribue \u00e0 l\u2019avenir carboneutre du Canada, aux b\u00e2timents intelligents, aux infrastructures intelligentes et \u00e0 l\u2019industrie 4.0. Carol s\u2019est jointe \u00e0 EFC en avril 2017. Auparavant, elle a pass\u00e9 une grande partie de sa carri\u00e8re dans l\u2019industrie de l\u2019\u00e9clairage chez Philips et Canlyte, o\u00f9 elle a occup\u00e9 des fonctions de direction en marketing, en ventes et en gestion des canaux de distribution. \u00c0 titre de pr\u00e9sidente-directrice g\u00e9n\u00e9rale d\u2019EFC, Carol oriente la vision strat\u00e9gique globale de l\u2019association et supervise l\u2019\u00e9laboration de programmes et de services qui aident les entreprises membres \u00e0 \u00eatre concurrentielles, \u00e0 jouer un r\u00f4le de chef de file et \u00e0 cro\u00eetre. Carol est titulaire d\u2019un baccalaur\u00e9at en administration des affaires de l\u2019Universit\u00e9 Wilfrid Laurier, \u00e0 Waterloo (Ontario).",
     sessions: ["d1-s4"],
+    talk_en: "A grid supply chain roadmap: equipment lead times, import dependence and Canada’s manufacturing base.",
+    talk_fr: "Une feuille de route pour la chaîne d’approvisionnement du réseau : délais de livraison des équipements, dépendance aux importations et base manufacturière canadienne.",
     presentation_title: ""
   },
   {
@@ -1778,6 +1795,8 @@ var SPEAKERS = [
     bio_en: "Dave is the Supervisor Planning Models in the Resource Planning team at the Independent Electricity System Operator (IESO) for Ontario, Canada. Dave has been at the IESO for over a decade, previously working on probabilistic resource adequacy assessments in Resource Planning as well as delivering research and policy advice on decarbonization initiatives as part of the IESO’s Innovation, Research and Development team. Dave holds a PhD in renewable energy modeling from the University of Toronto, a B.Sc in Civil Engineering from Queen’s University, and a MA in Public Policy & Administration from Carleton University.",
     bio_fr: "Dave, Ph. D., est superviseur, Modèles de planification, au sein de l’équipe de la planification des ressources de la Société indépendante d’exploitation du réseau d’électricité (SIERE) de l’Ontario. Il travaille à la SIERE depuis plus de dix ans. Il a d’abord réalisé des évaluations probabilistes de la suffisance des ressources au sein de l’équipe de la planification des ressources, puis a fourni de la recherche et des conseils stratégiques sur les initiatives de décarbonation dans le cadre de l’équipe Innovation, recherche et développement de la SIERE. Dave est titulaire d’un doctorat en modélisation des énergies renouvelables de l’Université de Toronto, d’un baccalauréat en génie civil de l’Université Queen’s et d’une maîtrise en politiques publiques et administration de l’Université Carleton.",
     sessions: ["d1-s3"],
+    talk_en: "The system operator’s view on the value of additional interties and how operations would need to change.",
+    talk_fr: "Le point de vue de l’exploitant du réseau sur la valeur d’interconnexions supplémentaires et sur la façon dont l’exploitation devrait évoluer.",
     presentation_title: ""
   },
   {
@@ -1795,6 +1814,8 @@ var SPEAKERS = [
     bio_en: "Deven is Executive Director of the Open Insights project, a collaboration between SESIT and partnering organizations focused on developing open-source energy-economy datasets, models and visualization tools for the Canadian modelling and climate policy community. Prior to SESIT, Deven worked in environmental economic consulting in the United Kingdom, where he led model development teams focusing on climate & nature transition and physical risk modelling for financial institutions. Deven received his Master's in Economics from the London School of Economics and Political Science and Bachelor's in Economics from Simon Fraser University. Through his academic work, Deven has publications on climate science as well as environmental economics topics. In his spare time, Deven can be found trail running, road cycling, kiteboarding or being made fun of by his friends for still calling his apartment his “flat”.",
     bio_fr: "Deven est directeur général d’Open Insights, une collaboration entre SESIT et des organisations partenaires qui vise à développer des ensembles de données, des modèles et des outils de visualisation énergie-économie en source ouverte pour la communauté canadienne de la modélisation et des politiques climatiques. Avant de se joindre à SESIT, Deven a travaillé en consultation en économie de l’environnement au Royaume-Uni. Il y a dirigé des équipes de développement de modèles axés sur la transition climatique et écologique et sur la modélisation des risques physiques pour des institutions financières. Deven est titulaire d’une maîtrise en économie de la London School of Economics and Political Science et d’un baccalauréat en économie de l’Université Simon Fraser. Dans le cadre de ses travaux universitaires, il a publié des articles en science du climat et en économie de l’environnement. Dans ses temps libres, Deven pratique la course en sentier, le vélo de route et le kitesurf, ou se fait taquiner par ses amis parce qu’il appelle encore son appartement son « flat ».",
     sessions: ["d1-s2"],
+    talk_en: "Results from the Multi-Model Comparison Forum’s Policy Track and its work on end-use electrification: how far apart Canadian models land and what explains the spread.",
+    talk_fr: "Résultats du volet Politiques du Forum de comparaison multimodèles (MMCF) et de ses travaux sur l’électrification des usages finaux : l’écart entre les modèles canadiens et ce qui l’explique.",
     presentation_title: ""
   },
   {
@@ -1812,6 +1833,8 @@ var SPEAKERS = [
     bio_en: "Hamid, P.Eng., Ph.D., FIEEE, is Schulich Chair Professor on Grid Transformation at the University of Calgary. His expertise spans power systems optimization, renewable energy integration, energy storage, and electricity markets. He develops decision-support models to improve grid resilience, efficiency, and sustainability. He has secured close to $50 million in grants as a PI or Co-PI, authored 200+ journal and conference publications, and trained 130+ highly qualified personnel. An IEEE Fellow and Killam Professorship recipient, he collaborates with industry and government to advance sustainable power systems.",
     bio_fr: "Hamid, ing., Ph. D., FIEEE, est titulaire de la Chaire Schulich sur la transformation du réseau électrique à l’Université de Calgary. Son expertise couvre l’optimisation des réseaux électriques, l’intégration des énergies renouvelables, le stockage d’énergie et les marchés de l’électricité. Il conçoit des modèles d’aide à la décision visant à améliorer la résilience, l’efficacité et la durabilité du réseau. Il a obtenu près de 50 millions de dollars en subventions à titre de chercheur principal ou de cochercheur principal, a signé plus de 200 publications dans des revues et des actes de conférences, et a formé plus de 130 personnes hautement qualifiées. Fellow de l’IEEE et lauréat d’un poste de professeur Killam, il collabore avec l’industrie et le gouvernement pour faire progresser des réseaux électriques durables.",
     sessions: ["d1-s2"],
+    talk_en: "A live demonstration of how demand and supply assumptions that are not harmonized create silent errors in model results.",
+    talk_fr: "Une démonstration en direct de la façon dont des hypothèses d’offre et de demande non harmonisées introduisent des erreurs silencieuses dans les résultats des modèles.",
     presentation_title: ""
   },
   {
@@ -1863,6 +1886,8 @@ var SPEAKERS = [
     bio_en: "Dr. Kate Lonergan is a Senior Research Analyst with the Sustainable Energy Systems Integration and Transitions Group (SESIT) at the University of Victoria, where she holds a Canada Impact+ Research Training Award. Her expertise focuses on energy planning and decision-making, with particular consideration of prevailing policy, economic, and social factors. She holds degrees in mechanical and electrical engineering from the University of Toronto and ETH Zurich.",
     bio_fr: "Kate Lonergan, Ph. D., est analyste principale de recherche au sein du Sustainable Energy Systems Integration and Transitions Group (SESIT) de l’Université de Victoria, où elle est titulaire d’une bourse de formation à la recherche Canada Impact+. Son expertise porte sur la planification énergétique et la prise de décisions, en tenant compte plus particulièrement des facteurs politiques, économiques et sociaux en jeu. Elle est titulaire de diplômes en génie mécanique et en génie électrique de l’Université de Toronto et de l’École polytechnique fédérale de Zurich (ETH Zurich).",
     sessions: ["d1-s3"],
+    talk_en: "A framework for allocating the costs and benefits of interties.",
+    talk_fr: "Un cadre pour répartir les coûts et les avantages des interconnexions.",
     presentation_title: ""
   },
   {
@@ -1880,6 +1905,8 @@ var SPEAKERS = [
     bio_en: "Chris Chapelsky, M.Sc., P.Eng., is Associate Director, Grid Transformation, in Electricity Operations at EPCOR. He brings 16 years of experience in electric utilities, including senior leadership roles in smart-grid technology (GIS, ADMS, DERMS) and in planning for the future of the grid, from virtual power plants and demand-side management to flexible EV charging. He has led cross-functional and industry initiatives, including building new business areas and teams from scratch, and regularly represents his organization with regulators, vendors, industry partners and the public.",
     bio_fr: "Chris Chapelsky, M. Sc., ing., est directeur associé, Transformation du réseau, au sein de l’Exploitation de l’électricité chez EPCOR. Il cumule 16 ans d’expérience dans les services publics d’électricité, notamment à des postes de direction dans les technologies de réseau intelligent (SIG, ADMS, DERMS) et dans la planification du réseau de demain, des centrales électriques virtuelles à la gestion de la demande en passant par la recharge flexible des véhicules électriques. Il a dirigé des initiatives transversales et sectorielles, notamment la création de nouveaux secteurs d’activité et de nouvelles équipes, et représente régulièrement son organisation auprès des organismes de réglementation, des fournisseurs, des partenaires de l’industrie et du public.",
     sessions: ["d2-s5"],
+    talk_en: "Results from a demand flexibility programme: enrolment, measured load reduction, and what it delivered compared with forecasts.",
+    talk_fr: "Les résultats d’un programme de flexibilité de la demande : adhésion, réduction de charge mesurée et résultats obtenus par rapport aux prévisions.",
     presentation_title: ""
   },
   {
@@ -1897,6 +1924,8 @@ var SPEAKERS = [
     bio_en: "Luis is a PhD candidate in Sustainable Energy Engineering at Simon Fraser University, where his research uses energy system models to explore how demand-side flexibility and distributed energy resources can support the transition to carbon neutrality. Since 2018, he has worked on more than 20 research and consulting projects for organizations including the Inter-American Development Bank, the World Bank, the UN Environment Programme and energy and environment ministries across Latin America and the Caribbean.",
     bio_fr: "Luis est doctorant en génie des énergies durables à l’Université Simon Fraser. Ses recherches s’appuient sur des modèles de systèmes énergétiques pour explorer comment la flexibilité de la demande et les ressources énergétiques distribuées peuvent contribuer à la transition vers la carboneutralité. Depuis 2018, il a participé à plus de 20 projets de recherche et de consultation pour des organisations comme la Banque interaméricaine de développement, la Banque mondiale, le Programme des Nations Unies pour l’environnement et des ministères de l’Énergie et de l’Environnement d’Amérique latine et des Caraïbes.",
     sessions: ["d2-s5"],
+    talk_en: "How distributed energy resources and demand flexibility change centralized capacity requirements.",
+    talk_fr: "Comment les ressources énergétiques distribuées et la flexibilité de la demande modifient les besoins de capacité centralisée.",
     presentation_title: ""
   },
   {
@@ -1914,6 +1943,8 @@ var SPEAKERS = [
     bio_en: "Marc-André Lavigne has more than 18 years of experience in the energy sector, with expertise in energy planning, demand forecasting and commercial analytics. In his current role, he leads the development and use of advanced analytics to better understand and segment customers, target the highest-value potential, and maximize gains in energy efficiency and peak demand management. His work aims to improve program performance and help meet the ambitious targets in Hydro-Québec’s Action Plan of 21 TWh and 3,500 MW in energy efficiency.",
     bio_fr: "Marc-André Lavigne a plus de 18 ans d’expérience dans le secteur de l’énergie, il possède une expertise en planification énergétique, en prévision de la demande et en analytique commerciale. Dans ses fonctions actuelles, il dirige notamment le développement et l’utilisation de l’analytique avancée afin de mieux comprendre et segmenter la clientèle, cibler les potentiels à plus forte valeur et maximiser les gains en efficacité énergétique et en gestion de la demande de puissance. Ses travaux visent à améliorer la performance des offres et à contribuer à l’atteinte des cibles ambitieuses du Plan d’action d’Hydro-Québec de 21 TWh et de 3 500 MW en matière d’utilisation efficace de l’énergie.",
     sessions: ["d2-s5"],
+    talk_en: "What flexibility delivers in practice during critical hours.",
+    talk_fr: "Ce que la flexibilité apporte concrètement pendant les heures critiques.",
     presentation_title: ""
   },
   {
@@ -1948,6 +1979,8 @@ var SPEAKERS = [
     bio_en: "Dr. Matías Paredes-Vergara is an Analyst at the Planning and Climate Change Unit of the Chilean Ministry of Energy. His work focuses on improving and developing Chile’s Long-term Energy Planning process, with a focus on power systems planning. Matías holds a PhD in Systems Engineering and a BSc in Civil Engineering, both from the University of Chile. Matías’ research focuses on applied decision-making aspects of long-term energy planning, such as integrating decision-making under deep uncertainty into institutional frameworks and modelling tailored optimisation problems for power systems planning, such as optimal routing of transmission lines, combining mathematical modelling and GIS data.",
     bio_fr: "Matías Paredes-Vergara, Ph. D., est analyste à l’Unité de planification et changements climatiques du ministère de l’Énergie du Chili. Ses travaux portent sur l’amélioration et le développement du processus de planification énergétique à long terme du Chili, en particulier la planification des réseaux électriques. Matías est titulaire d’un doctorat en génie des systèmes et d’un baccalauréat en génie civil, tous deux de l’Université du Chili. Ses recherches portent sur les aspects appliqués de la prise de décision en planification énergétique à long terme, comme l’intégration de la prise de décision en situation d’incertitude profonde dans les cadres institutionnels et la modélisation de problèmes d’optimisation adaptés à la planification des réseaux électriques, par exemple le tracé optimal des lignes de transport, en combinant la modélisation mathématique et les données SIG.",
     sessions: ["d2-s7"],
+    talk_en: "How a planning ministry matches its method to the level of uncertainty, with cases from Chile run on open-source tools.",
+    talk_fr: "Comment un ministère chargé de la planification adapte sa méthode au niveau d’incertitude, avec des cas chiliens traités au moyen d’outils libres.",
     presentation_title: ""
   },
   {
@@ -1965,6 +1998,8 @@ var SPEAKERS = [
     bio_en: "Dr. Maya Papineau is an Associate Professor of Economics at Carleton University specializing in energy and environmental economics. Her research combines causal inference, field experiments, and household-level energy data to evaluate climate and energy policies and inform evidence-based decision-making. She evaluates building energy efficiency regulations, retrofit benefits, and barriers to decarbonization, with a particular focus on the housing sector. Drawing on interdisciplinary collaborations with engineers, energy modelers, and policy researchers, she seeks to bridge economic analysis and data-informed insights to identify effective, equitable, and welfare-enhancing pathways toward a low-carbon economy in Canada.",
     bio_fr: "Maya Papineau, Ph. D., est professeure agrégée d’économie à l’Université Carleton et se spécialise en économie de l’énergie et de l’environnement. Ses recherches combinent l’inférence causale, les expériences sur le terrain et les données énergétiques à l’échelle des ménages afin d’évaluer les politiques climatiques et énergétiques et d’éclairer la prise de décisions fondées sur des données probantes. Elle évalue les règlements sur l’efficacité énergétique des bâtiments, les retombées des rénovations ainsi que les obstacles à la décarbonation, en particulier dans le secteur du logement. S’appuyant sur des collaborations interdisciplinaires avec des ingénieurs, des spécialistes de la modélisation énergétique et des chercheurs en politiques publiques, elle cherche à rapprocher l’analyse économique et les connaissances fondées sur les données afin de dégager des trajectoires efficaces, équitables et favorables au bien-être vers une économie sobre en carbone au Canada.",
     sessions: ["d2-s5"],
+    talk_en: "Where the costs of a highly electrified system land for households, and the gap between projected and realized efficiency savings.",
+    talk_fr: "Comment les coûts d’un système fortement électrifié retombent sur les ménages, et l’écart entre les économies d’énergie prévues et réalisées.",
     presentation_title: ""
   },
   {
@@ -1982,6 +2017,8 @@ var SPEAKERS = [
     bio_en: "Mehrdad is a faculty member in the Department of Management Sciences at the University of Waterloo, where his research applies AI, optimization and stochastic techniques to improve energy system operations and planning. Before joining Waterloo, he worked at California ISO and ALSTOM Grid, and he holds a PhD in electrical and computer engineering (power systems optimization) from the University of Waterloo.",
     bio_fr: "Mehrdad, Ph. D., est membre du corps professoral du Département des sciences de la gestion de l’Université de Waterloo. Ses recherches appliquent l’intelligence artificielle, l’optimisation et les méthodes stochastiques à l’amélioration de l’exploitation et de la planification des systèmes énergétiques. Avant de se joindre à l’Université de Waterloo, il a travaillé chez California ISO et ALSTOM Grid. Il est titulaire d’un doctorat en génie électrique et informatique (optimisation des réseaux électriques) de l’Université de Waterloo.",
     sessions: ["d2-s6"],
+    talk_en: "AI inside the models: explainable AI, reinforcement learning and neural surrogates of optimization problems.",
+    talk_fr: "L’IA au cœur des modèles : IA explicable, apprentissage par renforcement et substituts neuronaux de problèmes d’optimisation.",
     presentation_title: ""
   },
   {
@@ -1999,6 +2036,8 @@ var SPEAKERS = [
     bio_en: "Nicolle is Program Manager at Net Zero Atlantic, where she leads a team of energy system modellers and collaborates with academia, governments, utilities and research partners on multi-year projects, including interregional electricity system modelling, offshore wind and transmission readiness, and open-source decision-support tools. She holds a master’s degree in development economics from Dalhousie University and is a certified Project Management Professional (PMP).",
     bio_fr: "Nicolle est gestionnaire de programme chez Net Zero Atlantic. Elle y dirige une équipe de modélisateurs des systèmes énergétiques et collabore avec des établissements universitaires, des gouvernements, des services publics et des partenaires de recherche à des projets pluriannuels, notamment la modélisation interrégionale du réseau électrique, la préparation à l’éolien en mer et au transport d’électricité, ainsi que le développement d’outils d’aide à la décision en source ouverte. Elle est titulaire d’une maîtrise en économie du développement de l’Université Dalhousie et détient la certification Project Management Professional (PMP).",
     sessions: ["d1-s3"],
+    talk_en: "The value of integrating Atlantic Canada’s electricity systems.",
+    talk_fr: "La valeur de l’intégration des réseaux électriques du Canada atlantique.",
     presentation_title: ""
   },
   {
@@ -2016,6 +2055,8 @@ var SPEAKERS = [
     bio_en: "Odile is Lead, Demand-Side Analytics at The Transition Accelerator. She previously spent several years at Hydro-Québec’s Hilo, most recently leading the product team behind its smart home and demand response solution, including its mobile app and virtual power plant, and before that worked in energy operations and demand response at Air Liquide. She holds a bachelor’s degree in chemical engineering from Polytechnique Montréal.",
     bio_fr: "Odile est responsable de l’analytique de la demande à L’Accélérateur de transition. Elle a auparavant travaillé plusieurs années chez Hilo, filiale d’Hydro-Québec. Elle y a récemment dirigé l’équipe de produit de la solution de domotique et de gestion de la demande, notamment l’application mobile et la centrale virtuelle. Avant Hilo, elle a travaillé en opérations énergétiques et en gestion de la demande chez Air Liquide. Elle est titulaire d’un baccalauréat en génie chimique de Polytechnique Montréal.",
     sessions: ["d2-s6"],
+    talk_en: "AI for building interfaces and making model results usable quickly, with explainability as the main concern.",
+    talk_fr: "L’IA pour concevoir des interfaces et rendre rapidement les résultats des modèles utilisables, avec l’explicabilité comme principale préoccupation.",
     presentation_title: ""
   },
   {
@@ -2084,6 +2125,8 @@ var SPEAKERS = [
     bio_en: "Saad is Manager of Transmission Assessments at North American Electric Reliability Corporation (NERC). Saad has over 25 years of experience in electric power industry, previously serving in roles such as Director of Reliability Assessments at WECC and Director of Engineering at Peak Reliability. Saad has built an accomplished career in electrical power system design, operations and transmission planning. He holds a bachelor’s degree in Electrical Engineering from University of Engineering Peshawar Pakistan, a master’s degree in Electronic Systems Engineering from University of Regina Canada, and an MBA from University of Illinois Urbana-Champaign USA.",
     bio_fr: "Saad est directeur, Évaluations du transport, à la North American Electric Reliability Corporation (NERC). Il compte plus de 25 ans d’expérience dans le secteur de l’électricité, où il a notamment occupé les postes de directeur des évaluations de la fiabilité au WECC et de directeur de l’ingénierie chez Peak Reliability. Saad a bâti une solide carrière en conception de réseaux électriques, en exploitation et en planification du transport. Il est titulaire d’un baccalauréat en génie électrique de l’University of Engineering de Peshawar, au Pakistan, d’une maîtrise en génie des systèmes électroniques de l’Université de Regina, au Canada, et d’un MBA de l’Université de l’Illinois à Urbana-Champaign, aux États-Unis.",
     sessions: ["d1-s3"],
+    talk_en: "Long-term reliability assessment, transfer capability and congestion under stressed conditions.",
+    talk_fr: "L’évaluation de la fiabilité à long terme, la capacité de transfert et la congestion en conditions de stress.",
     presentation_title: ""
   },
   {
@@ -2101,11 +2144,13 @@ var SPEAKERS = [
     bio_en: "Sam Pallas is a Senior Analyst at Navius Research, a Vancouver-based consultancy that models how climate and energy policy affect emissions and the economy. Sam has a particular interest in electricity. His recent projects include work on federal electricity policy, the growth of data centres, and the industrial carbon price floor, exploring how policy developments and a changing grid will shape Canada’s economy and emissions. Sam is originally from Auckland, New Zealand, and brings a background in operations research, economics and finance to the questions facing Canada’s energy future.",
     bio_fr: "Sam Pallas est analyste principal chez Navius Research, une firme-conseil de Vancouver qui modélise les effets des politiques climatiques et énergétiques sur les émissions et l’économie. Il s’intéresse particulièrement à l’électricité. Ses projets récents portent notamment sur la politique fédérale en matière d’électricité, la croissance des centres de données et le prix plancher du carbone industriel, et examinent comment l’évolution des politiques et la transformation du réseau façonneront l’économie et les émissions du Canada. Originaire d’Auckland, en Nouvelle-Zélande, Sam apporte une formation en recherche opérationnelle, en économie et en finance aux questions qui touchent l’avenir énergétique du Canada.",
     sessions: ["d1-s1"],
+    talk_en: "Why a doubling of electricity demand is an outcome of net-zero policy, and what that means for how we read the pathways.",
+    talk_fr: "Pourquoi le doublement de la demande d’électricité découle de la politique de carboneutralité, et ce que cela change à notre lecture des trajectoires.",
     presentation_title: ""
   },
   {
     id: "sam-parsons-crocker",
-    name: "Sam Parsons Crocker",
+    name: "Sam Crocker",
     type: "Speaker",
     french_title_form: "masculine",
     pronouns: "",
@@ -2118,6 +2163,8 @@ var SPEAKERS = [
     bio_en: "Sam contributes to the development of the NATEM energy system model through data analysis, model design and automated modelling tools, and leads the development of NATEM-Power, a configuration that models electricity dispatch at a finer time resolution than the standard model. He has also served as lead modeller on strategic analysis projects, overseeing scenario development, calibration and the communication of results to clients and stakeholders.",
     bio_fr: "Sam contribue au développement du modèle de système énergétique NATEM par l’analyse de données, la conception de modèles et la création d’outils de modélisation automatisés. Il dirige le développement de NATEM-Power, une configuration qui modélise la répartition de la production d’électricité à une résolution temporelle plus fine que le modèle standard. Il a également été modélisateur principal de projets d’analyse stratégique, où il a supervisé l’élaboration de scénarios, l’étalonnage du modèle et la communication des résultats aux clients et aux parties prenantes.",
     sessions: ["d2-s7"],
+    talk_en: "Planning under uncertainty, from work carried out under a federally funded project.",
+    talk_fr: "La planification en contexte d’incertitude, à partir de travaux menés dans le cadre d’un projet financé par le gouvernement fédéral.",
     presentation_title: ""
   },
   {
@@ -2135,6 +2182,8 @@ var SPEAKERS = [
     bio_en: "Shivani Shroff is an Economist at Electricity Human Resources Canada, where she contributes to labour market intelligence, economic research, and workforce analysis that support evidence-based decision-making across Canada’s electricity sector. Prior to joining EHRC, she served in policy and research roles with the Department of Fisheries and Oceans Canada and Environment and Climate Change Canada, where she conducted economic and policy analysis, stakeholder engagement, environmental scanning, and strategic research related to workforce development, climate capacity, and sustainable economic growth. She holds an MA in Economics from the University of Mumbai and an MA in Public and International Affairs from the University of Ottawa. She uses her quantitative and qualitative skills to translate complex data into actionable insights, and also brings empathy and community-driven connection to every initiative. Outside work, she enjoys painting, reading books, and spending time with people in the community!",
     bio_fr: "Shivani Shroff est économiste chez Ressources humaines, industrie électrique du Canada (RHIEC), où elle contribue à la veille sur le marché du travail, à la recherche économique et à l’analyse de la main-d’œuvre qui soutiennent la prise de décisions fondées sur des données probantes dans l’ensemble du secteur canadien de l’électricité. Avant de se joindre à RHIEC, elle a occupé des postes en politiques et en recherche à Pêches et Océans Canada ainsi qu’à Environnement et Changement climatique Canada, où elle a mené des analyses économiques et stratégiques, des activités de mobilisation des parties prenantes, des analyses de l’environnement et des travaux de recherche stratégique portant sur le développement de la main-d’œuvre, la capacité climatique et la croissance économique durable. Elle est titulaire d’une maîtrise en économie de l’Université de Mumbai et d’une maîtrise en affaires publiques et internationales de l’Université d’Ottawa. Elle met ses compétences quantitatives et qualitatives au service de la traduction de données complexes en pistes d’action concrètes, et apporte à chaque initiative empathie et sens de la collectivité. En dehors du travail, elle aime peindre, lire et passer du temps avec les gens de sa communauté!",
     sessions: ["d1-s2"],
+    talk_en: "The workforce the build-out requires, and what happens when labour supply becomes the constraint.",
+    talk_fr: "La main-d’œuvre qu’exige le déploiement, et ce qui se passe quand l’offre de main-d’œuvre devient la contrainte.",
     presentation_title: ""
   },
   {
@@ -2152,6 +2201,8 @@ var SPEAKERS = [
     bio_en: "In 2010, after completing his PhD at the University of Waterloo, Steven started with Natural Resources Canada’s CanmetENERGY in Varennes where he is now a research advisor in the Renewable Energy Integration group. There, he works to advance grid modernization with colleagues and partners, including in distribution and bulk grid planning, electrification, and load flexibility, along with contributing to the vision of the centre and group. He represents Canada as the National Expert in the IEA TCP International Smart Grid Action Network. Steven has been involved in EMH and its precursors since 2018.",
     bio_fr: "En 2010, après avoir obtenu son doctorat à l’Université de Waterloo, Steven s’est joint à CanmetÉNERGIE à Varennes, de Ressources naturelles Canada, où il est aujourd’hui conseiller en recherche au sein du groupe Intégration des énergies renouvelables. Il y contribue, avec ses collègues et partenaires, à la modernisation du réseau électrique, notamment en matière de planification des réseaux de distribution et de transport, d’électrification et de flexibilité de la demande, en plus de participer à l’élaboration de la vision du centre et du groupe. Il représente le Canada à titre d’expert national au sein de l’International Smart Grid Action Network (ISGAN), un programme de collaboration technologique de l’AIE. Steven participe aux activités du CME et des initiatives qui l’ont précédé depuis 2018.",
     sessions: ["d1-s2"],
+    talk_en: "How the policy, regulatory and technical context a model is built for shapes what it can say.",
+    talk_fr: "Comment le contexte politique, réglementaire et technique pour lequel un modèle est conçu détermine ce qu’il peut dire.",
     presentation_title: ""
   },
   {
@@ -2169,6 +2220,8 @@ var SPEAKERS = [
     bio_en: "Sylvia is an Assistant Professor in Sustainable Systems Engineering and Civil Engineering at the University of Calgary, where her research combines life cycle assessment, techno-economic assessment and energy system modelling to evaluate the decarbonization potential of new technologies, including low-carbon hydrogen, carbon capture and carbon dioxide removal. She also leads development of the industrial sector in the Canadian Open Energy (CANOE) model and holds a PhD in civil and mineral engineering from the University of Toronto.",
     bio_fr: "Sylvia, Ph. D., est professeure adjointe en génie des systèmes durables et en génie civil à l’Université de Calgary. Ses recherches combinent l’analyse du cycle de vie, l’évaluation technico-économique et la modélisation des systèmes énergétiques pour évaluer le potentiel de décarbonation de nouvelles technologies, dont l’hydrogène à faibles émissions de carbone, le captage du carbone et l’élimination du dioxyde de carbone. Elle dirige également le développement du secteur industriel dans le modèle Canadian Open Energy (CANOE) et est titulaire d’un doctorat en génie civil et minier de l’Université de Toronto.",
     sessions: ["d1-s4"],
+    talk_en: "Why the industrial sector is hard to model, and what that means for confidence in industrial results.",
+    talk_fr: "Pourquoi le secteur industriel est difficile à modéliser, et ce que cela implique pour la confiance qu’on peut accorder aux résultats industriels.",
     presentation_title: ""
   },
   {
@@ -2186,6 +2239,8 @@ var SPEAKERS = [
     bio_en: "Tanya is an India-qualified lawyer and doctoral candidate at McGill University, where her research focuses on energy law, investment disputes, and regulatory change. Her experience spans legal practice in India, international arbitration training in Singapore and Malaysia, and, more recently, work with the World Bank’s International Centre for Settlement of Investment Disputes. At McGill, she created and taught an intensive course on climate, the energy transition, and investment disputes, drawing on her doctoral research. She was recently selected as the Law Commission of Canada’s Emerging Scholar and has also received the Canadian Energy Law Foundation’s Graduate Scholarship.",
     bio_fr: "Tanya est avocate qualifiée en Inde et candidate au doctorat à l’Université McGill, où ses recherches portent sur le droit de l’énergie, les différends relatifs aux investissements et l’évolution de la réglementation. Son parcours comprend la pratique du droit en Inde, une formation en arbitrage international à Singapour et en Malaisie et, plus récemment, des travaux au Centre international pour le règlement des différends relatifs aux investissements (CIRDI) de la Banque mondiale. À McGill, elle a conçu et donné un cours intensif sur le climat, la transition énergétique et les différends relatifs aux investissements, en s’appuyant sur ses recherches doctorales. Elle a récemment été sélectionnée à titre de chercheuse émergente de la Commission du droit du Canada et a également reçu la bourse d’études supérieures de la Canadian Energy Law Foundation.",
     sessions: ["d2-s7"],
+    talk_en: "Designing policy that can be adjusted after adoption, with lessons from Spain’s revision of its renewable energy framework.",
+    talk_fr: "Concevoir des politiques qui peuvent être ajustées après leur adoption, avec les leçons de la révision par l’Espagne de son cadre pour les énergies renouvelables.",
     presentation_title: ""
   },
   {
@@ -2203,6 +2258,8 @@ var SPEAKERS = [
     bio_en: "Dr. Tobias Augspurger is an engineer, climate-tech and open-source expert with a background in aerospace engineering and a PhD in atmospheric science. At Open Energy Transition, he leads the Grid Data team, working on MapYourGrid and EarthPV to make power-grid and PV data more open, standardized, and accessible worldwide. He also founded initiatives such as OpenSustain.tech and ClimateTriage.com, advancing open technologies for climate action and environmental sustainability.",
     bio_fr: "Tobias Augspurger, Ph. D., est ingénieur et expert en technologies climatiques et en logiciels libres. Il possède une formation en génie aérospatial et un doctorat en sciences de l’atmosphère. Chez Open Energy Transition, il dirige l’équipe Grid Data, qui travaille sur MapYourGrid et EarthPV afin de rendre les données sur les réseaux électriques et le photovoltaïque plus ouvertes, normalisées et accessibles partout dans le monde. Il a aussi fondé des initiatives comme OpenSustain.tech et ClimateTriage.com, qui font progresser les technologies ouvertes au service de l’action climatique et de la durabilité environnementale.",
     sessions: ["d2-s6"],
+    talk_en: "AI for creating, cleaning and harmonizing the data underneath energy models, with human judgement kept in the loop.",
+    talk_fr: "L’IA pour créer, nettoyer et harmoniser les données sur lesquelles reposent les modèles énergétiques, en gardant le jugement humain dans la boucle.",
     presentation_title: ""
   },
   {
@@ -2220,6 +2277,8 @@ var SPEAKERS = [
     bio_en: "William leads building and industrial decarbonization mandates at Dunsky, including heating electrification, energy efficiency and demand response potential studies, and develops modelling assessments that inform utility and government programs and policies. He holds a master’s degree in energy engineering from Polytechnique Montréal, specializing in smart grids, and an MBA from HEC Montréal, and is a member of the Ordre des ingénieurs du Québec.",
     bio_fr: "William dirige les mandats de décarbonation des bâtiments et du secteur industriel chez Dunsky, notamment des études de potentiel en électrification du chauffage, en efficacité énergétique et en gestion de la demande. Il réalise des évaluations par modélisation qui orientent la conception de programmes et de politiques de services publics et de gouvernements. Il est titulaire d’une maîtrise en génie énergétique de Polytechnique Montréal, avec spécialisation en réseaux électriques intelligents, et d’un MBA de HEC Montréal. Il est membre de l’Ordre des ingénieurs du Québec.",
     sessions: ["d1-s4"],
+    talk_en: "Industrial energy efficiency and decarbonization potential, and the electricity system investment it could avoid.",
+    talk_fr: "Le potentiel d’efficacité énergétique et de décarbonation de l’industrie, et les investissements dans le réseau électrique qu’il pourrait éviter.",
     presentation_title: ""
   }
 ];
@@ -2227,12 +2286,14 @@ var SPEAKERS = [
 var SPEAKER_BIO_FIELD = "bio_en";
 var SPEAKER_TITLE_FIELD = "title_en";
 var SPEAKER_ORG_FIELD = "organization_en";
+var SPEAKER_TALK_FIELD = "talk_en";
 var SPEAKER_STR = {
   viewProfile: "View Profile &rsaquo;",
   expandProfile: "Expand profile \u203a",
   empty: "Speakers are being confirmed. Check back soon.",
   about: "About",
   presentation: "Presentation",
+  talks: "Presentations",
   tba: "To be announced",
   close: "Close"
 };
@@ -2453,7 +2514,19 @@ function sessionSpeakersHtml(sessionId){
       + '<span class="acc-speaker-card-title">' + escapeHtml(sp[SPEAKER_TITLE_FIELD] || '') + '</span>'
       + '<span class="acc-speaker-card-org">' + escapeHtml(sp[SPEAKER_ORG_FIELD] || '') + '</span>'
       + '</button>';
-  }).join('') + '</div></div>';
+  }).join('') + '</div>' + sessionTalksHtml(list) + '</div>';
+}
+
+// One line per panelist on what they will present, under the card grid.
+function sessionTalksHtml(list){
+  var items = list.filter(function(sp){ return !sp.pending && sp[SPEAKER_TALK_FIELD]; });
+  if(!items.length) return '';
+  return '<div class="acc-talks"><span class="acc-talks-label">' + SPEAKER_STR.talks + '</span><ul>'
+    + items.map(function(sp){
+      var org = sp[SPEAKER_ORG_FIELD] || '';
+      return '<li><strong>' + escapeHtml(sp.name || '') + '</strong>'
+        + (org ? ', ' + escapeHtml(org) : '') + ': ' + escapeHtml(sp[SPEAKER_TALK_FIELD]) + '</li>';
+    }).join('') + '</ul></div>';
 }
 
 // ---------- Speaker modal (shared by the speakers grid and the agenda cards) ----------
@@ -2498,9 +2571,13 @@ function openSpeakerModal(id, opener){
       return '<p>' + escapeHtml(p.trim()).replace(/\n/g, '<br>') + '</p>';
     }).join('');
   var pres = document.getElementById('speakerModalPresentation');
-  if(sp.presentation_title){
+  var talk = sp[SPEAKER_TALK_FIELD] || '';
+  if(sp.presentation_title || talk){
     pres.innerHTML = '<span class="speaker-modal-presentation-label">'
-      + SPEAKER_STR.presentation + '</span>' + escapeHtml(sp.presentation_title);
+      + SPEAKER_STR.presentation + '</span>'
+      + (sp.presentation_title ? '<strong>' + escapeHtml(sp.presentation_title) + '</strong>' : '')
+      + (sp.presentation_title && talk ? '<br>' : '')
+      + escapeHtml(talk);
     pres.style.display = '';
   } else {
     pres.innerHTML = '';
