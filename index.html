@@ -433,6 +433,9 @@
   .acc-talks li{font-size:13.5px; line-height:1.55; color:var(--text-muted);}
   .acc-talks li + li{margin-top:8px;}
   .acc-talks li strong{color:var(--text-primary); font-weight:700;}
+  .acc-talk-title{display:block; color:var(--text-primary); font-weight:600; font-style:italic; margin-top:2px;}
+  .acc-talk-sum{display:block; margin-top:2px;}
+  .acc-talks li + li{margin-top:12px;}
   /* The moderator's card gets a row to itself; the speakers start on the next one. */
   .acc-speaker-card.acc-role-moderator + .acc-speaker-card{grid-column-start:1;}
   @media (max-width:1024px){ .acc-speaker-grid{grid-template-columns:repeat(2,1fr);} }
@@ -1623,7 +1626,7 @@ var SPEAKERS = [
     bio_en: "Dan Curwin is a Research Assistant and PhD Student at Concordia University, affiliated with the Next-Generation Cities Institute and the Climate Business Institute, and a Volt-Age Doctoral Fellow.",
     bio_fr: "Dan Curwin est assistant de recherche et doctorant à l’Université Concordia, affilié au Next-Generation Cities Institute et au Climate Business Institute, et boursier doctoral Volt-Age.",
     sessions: ["d2-s8"],
-    presentation_title: ""
+    presentation_title: "2026 Energy Modelling & Policy Insights Barometer"
   },
   {
     id: "juan-jose-garcia-mendez",
@@ -1693,7 +1696,7 @@ var SPEAKERS = [
     sessions: ["d1-s1"],
     talk_en: "What businesses and investors need to finance and deliver the build-out.",
     talk_fr: "Ce dont les entreprises et les investisseurs ont besoin pour financer et réaliser le déploiement des infrastructures.",
-    presentation_title: ""
+    presentation_title: "The Economic Case for an Electrified Canada"
   },
   {
     id: "amara-slaymaker",
@@ -1748,7 +1751,7 @@ var SPEAKERS = [
     sessions: ["d1-s1"],
     talk_en: "Energy Futures 2026, the scale and pace of generation and interprovincial transmission the transition requires, and implementation as the binding constraint.",
     talk_fr: "Avenir énergétique du Canada en 2026 : l’ampleur et le rythme de la production et du transport interprovincial qu’exige la transition, et la mise en œuvre comme contrainte déterminante.",
-    presentation_title: ""
+    presentation_title: "What models tell us about the transition vision"
   },
   {
     id: "carol-mcglogan",
@@ -1767,7 +1770,7 @@ var SPEAKERS = [
     sessions: ["d1-s4"],
     talk_en: "A grid supply chain roadmap: equipment lead times, import dependence and Canada’s manufacturing base.",
     talk_fr: "Une feuille de route pour la chaîne d’approvisionnement du réseau : délais de livraison des équipements, dépendance aux importations et base manufacturière canadienne.",
-    presentation_title: ""
+    presentation_title: "Building Canada’s Future Electricity Grid"
   },
   {
     id: "chris-bataille",
@@ -1784,7 +1787,7 @@ var SPEAKERS = [
     bio_en: "Chris has been involved in energy and climate policy analysis for 29 years as a researcher, energy systems and economic modeler, analyst, writer, project manager, and managing consultant/partner. His career has been focused on the transition to a globally sustainable energy system, more recently technology and policy pathways to net-zero GHG emissions by all sectors by 2050-‘70 to meet the Paris Agreement goals. He is a Global Fellow at the Columbia University Centre for Global Energy Policy (CGEP) and an Associate Researcher at the Institute for Sustainable Development and International Relations (IDDRI.org) in Paris. Chris was a Lead Author for the Industry Chapter of the 6th cycle of the IPCC Assessment Report 2019-2022, as well as the Summary for Policy Makers and Technical Summary, and will be a Coordinating Lead Author for industry for AR7. He manages an ongoing global project to review technology and policy options for net-zero decarbonization of heavy industrial sectors, including the global Net Zero Steel project (netzerosteel.org), which has produced facility level, geospatial net zero pathways for the global steel industry. Chris is continuing his focus on industrial decarbonization at CGEP.",
     bio_fr: "Chris œuvre dans l’analyse des politiques énergétiques et climatiques depuis 29 ans à titre de chercheur, de modélisateur des systèmes énergétiques et économiques, d’analyste, d’auteur, de gestionnaire de projet et de consultant principal et associé. Sa carrière porte sur la transition vers un système énergétique mondial durable et, plus récemment, sur les trajectoires technologiques et politiques menant à zéro émission nette de GES dans tous les secteurs d’ici 2050-2070, conformément aux objectifs de l’Accord de Paris. Il est Global Fellow au Center on Global Energy Policy (CGEP) de l’Université Columbia et chercheur associé à l’Institut du développement durable et des relations internationales (IDDRI.org), à Paris. Chris a été auteur principal du chapitre sur l’industrie du sixième cycle d’évaluation du GIEC (2019-2022), ainsi que du Résumé à l’intention des décideurs et du Résumé technique, et sera auteur coordonnateur principal pour l’industrie dans le cadre du septième rapport d’évaluation (RE7). Il dirige un projet mondial en cours qui examine les options technologiques et politiques permettant d’atteindre la carboneutralité dans les secteurs de l’industrie lourde, dont le projet mondial Net Zero Steel (netzerosteel.org), qui a produit des trajectoires géospatiales de carboneutralité, à l’échelle des installations, pour l’industrie sidérurgique mondiale. Chris poursuit ses travaux sur la décarbonation industrielle au CGEP.",
     sessions: ["d1-keynote"],
-    presentation_title: ""
+    presentation_title: "The energy security, affordability and sustainability trilemma: How international developments, global policy trends, and resulting electrification will impact Canada, and what this means for energy modelling"
   },
   {
     id: "dave-richardson",
@@ -1803,7 +1806,7 @@ var SPEAKERS = [
     sessions: ["d1-s3"],
     talk_en: "The system operator’s view on the value of additional interties and how operations would need to change.",
     talk_fr: "Le point de vue de l’exploitant du réseau sur la valeur d’interconnexions supplémentaires et sur la façon dont l’exploitation devrait évoluer.",
-    presentation_title: ""
+    presentation_title: "Intertie Value and System Planning"
   },
   {
     id: "deven-azevedo",
@@ -1894,7 +1897,7 @@ var SPEAKERS = [
     sessions: ["d1-s3"],
     talk_en: "A framework for allocating the costs and benefits of interties.",
     talk_fr: "Un cadre pour répartir les coûts et les avantages des interconnexions.",
-    presentation_title: ""
+    presentation_title: "Characterising interties’ multi-value benefits"
   },
   {
     id: "chris-chapelsky",
@@ -1913,7 +1916,7 @@ var SPEAKERS = [
     sessions: ["d2-s5"],
     talk_en: "Results from a demand flexibility programme: enrolment, measured load reduction, and what it delivered compared with forecasts.",
     talk_fr: "Les résultats d’un programme de flexibilité de la demande : adhésion, réduction de charge mesurée et résultats obtenus par rapport aux prévisions.",
-    presentation_title: ""
+    presentation_title: "Why Residential Thermostat Demand-Response?"
   },
   {
     id: "luis-victor-gallardo",
@@ -1932,7 +1935,7 @@ var SPEAKERS = [
     sessions: ["d2-s5"],
     talk_en: "How distributed energy resources and demand flexibility change centralized capacity requirements.",
     talk_fr: "Comment les ressources énergétiques distribuées et la flexibilité de la demande modifient les besoins de capacité centralisée.",
-    presentation_title: ""
+    presentation_title: "What energy plans assume about demand flexibility: A review of 135 North American plans, frameworks and papers"
   },
   {
     id: "marc-andre-lavigne",
@@ -1987,7 +1990,7 @@ var SPEAKERS = [
     sessions: ["d2-s7"],
     talk_en: "How a planning ministry matches its method to the level of uncertainty, with cases from Chile run on open-source tools.",
     talk_fr: "Comment un ministère chargé de la planification adapte sa méthode au niveau d’incertitude, avec des cas chiliens traités au moyen d’outils libres.",
-    presentation_title: ""
+    presentation_title: "Long-Term Energy Planning (PELP) in Chile"
   },
   {
     id: "maya-papineau",
@@ -2044,7 +2047,7 @@ var SPEAKERS = [
     sessions: ["d1-s3"],
     talk_en: "The value of integrating Atlantic Canada’s electricity systems.",
     talk_fr: "La valeur de l’intégration des réseaux électriques du Canada atlantique.",
-    presentation_title: ""
+    presentation_title: "What Changes as Atlantic Electricity Planning Becomes More Coordinated? Exploratory ACES results on transmission & trade"
   },
   {
     id: "odile-noel",
@@ -2063,7 +2066,7 @@ var SPEAKERS = [
     sessions: ["d2-s6"],
     talk_en: "AI for building interfaces and making model results usable quickly, with explainability as the main concern.",
     talk_fr: "L’IA pour concevoir des interfaces et rendre rapidement les résultats des modèles utilisables, avec l’explicabilité comme principale préoccupation.",
-    presentation_title: ""
+    presentation_title: "Going from analysis to product (using AI)"
   },
   {
     id: "ollie-kaiser",
@@ -2133,7 +2136,7 @@ var SPEAKERS = [
     sessions: ["d1-s3"],
     talk_en: "Long-term reliability assessment, transfer capability and congestion under stressed conditions.",
     talk_fr: "L’évaluation de la fiabilité à long terme, la capacité de transfert et la congestion en conditions de stress.",
-    presentation_title: ""
+    presentation_title: "Wide Area Reliability Assessments"
   },
   {
     id: "sam-pallas",
@@ -2171,7 +2174,7 @@ var SPEAKERS = [
     sessions: ["d2-s7"],
     talk_en: "Planning under uncertainty, from work carried out under a federally funded project.",
     talk_fr: "La planification en contexte d’incertitude, à partir de travaux menés dans le cadre d’un projet financé par le gouvernement fédéral.",
-    presentation_title: ""
+    presentation_title: "Industrial Decarbonization Under Uncertainty"
   },
   {
     id: "shivani-shroff",
@@ -2190,7 +2193,7 @@ var SPEAKERS = [
     sessions: ["d1-s2"],
     talk_en: "The workforce the build-out requires, and what happens when labour supply becomes the constraint.",
     talk_fr: "La main-d’œuvre qu’exige le déploiement, et ce qui se passe quand l’offre de main-d’œuvre devient la contrainte.",
-    presentation_title: ""
+    presentation_title: "Where are the blind spots: Workforce Planning"
   },
   {
     id: "steven-wong",
@@ -2209,7 +2212,7 @@ var SPEAKERS = [
     sessions: ["d1-s2"],
     talk_en: "How the policy, regulatory and technical context a model is built for shapes what it can say.",
     talk_fr: "Comment le contexte politique, réglementaire et technique pour lequel un modèle est conçu détermine ce qu’il peut dire.",
-    presentation_title: ""
+    presentation_title: "Model Contexts"
   },
   {
     id: "sylvia-sleep",
@@ -2228,7 +2231,7 @@ var SPEAKERS = [
     sessions: ["d1-s4"],
     talk_en: "Why the industrial sector is hard to model, and what that means for confidence in industrial results.",
     talk_fr: "Pourquoi le secteur industriel est difficile à modéliser, et ce que cela implique pour la confiance qu’on peut accorder aux résultats industriels.",
-    presentation_title: ""
+    presentation_title: "Representing industry in Canadian energy models"
   },
   {
     id: "tanya-oberoi",
@@ -2266,7 +2269,7 @@ var SPEAKERS = [
     sessions: ["d2-s6"],
     talk_en: "AI for creating, cleaning and harmonizing the data underneath energy models, with human judgement kept in the loop.",
     talk_fr: "L’IA pour créer, nettoyer et harmoniser les données sur lesquelles reposent les modèles énergétiques, en gardant le jugement humain dans la boucle.",
-    presentation_title: ""
+    presentation_title: "AI and the frontier of modelling"
   },
   {
     id: "william-harvey",
@@ -2285,7 +2288,7 @@ var SPEAKERS = [
     sessions: ["d1-s4"],
     talk_en: "Industrial energy efficiency and decarbonization potential, and the electricity system investment it could avoid.",
     talk_fr: "Le potentiel d’efficacité énergétique et de décarbonation de l’industrie, et les investissements dans le réseau électrique qu’il pourrait éviter.",
-    presentation_title: ""
+    presentation_title: "Industrial Energy Efficiency: Potential and Opportunities in Canada"
   }
 ];
 
@@ -2525,13 +2528,19 @@ function sessionSpeakersHtml(sessionId){
 
 // One line per panelist on what they will present, under the card grid.
 function sessionTalksHtml(list){
-  var items = list.filter(function(sp){ return !sp.pending && sp[SPEAKER_TALK_FIELD]; });
+  var items = list.filter(function(sp){
+    return !sp.pending && (sp.presentation_title || sp[SPEAKER_TALK_FIELD]);
+  });
   if(!items.length) return '';
   return '<div class="acc-talks"><span class="acc-talks-label">' + SPEAKER_STR.talks + '</span><ul>'
     + items.map(function(sp){
       var org = sp[SPEAKER_ORG_FIELD] || '';
+      var talk = sp[SPEAKER_TALK_FIELD] || '';
       return '<li><strong>' + escapeHtml(sp.name || '') + '</strong>'
-        + (org ? ', ' + escapeHtml(org) : '') + ': ' + escapeHtml(sp[SPEAKER_TALK_FIELD]) + '</li>';
+        + (org ? ', ' + escapeHtml(org) : '')
+        + (sp.presentation_title ? '<span class="acc-talk-title">' + escapeHtml(sp.presentation_title) + '</span>' : '')
+        + (talk ? '<span class="acc-talk-sum">' + escapeHtml(talk) + '</span>' : '')
+        + '</li>';
     }).join('') + '</ul></div>';
 }
 
