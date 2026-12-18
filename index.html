@@ -565,6 +565,14 @@
   .signup{background:var(--bg-2); text-align:center;}
 
   /* SCROLLING DIAMOND STRIPS */
+  /* 5th anniversary video on the home page (YouTube, privacy-enhanced embed). */
+  .anniversary-video{background:var(--bg-primary); padding:72px 0 64px;}
+  .anniversary-video h2{font-size:36px; margin-bottom:12px;}
+  .anniversary-video p{max-width:620px; margin-bottom:28px; font-size:16px;}
+  .video-frame{position:relative; width:100%; max-width:960px; aspect-ratio:16/9; background:#000;
+    border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,0.35);}
+  .video-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  @media (max-width:620px){ .anniversary-video{padding:48px 0 44px;} .anniversary-video h2{font-size:28px;} }
   .diamond-strip-section{background:var(--bg-primary); overflow:hidden; padding:30px 0;}
   .diamond-strip-track{display:flex; gap:24px; width:max-content;}
   .strip-diamond{
@@ -842,6 +850,19 @@
     <div><div class="stat-num">300</div><div class="stat-label mono">On site</div></div>
     <div><div class="stat-num">200+</div><div class="stat-label mono">Online</div></div>
     <div><div class="stat-num">2</div><div class="stat-label mono">Days</div></div>
+  </div>
+</section>
+
+<section class="anniversary-video" id="anniversary-video">
+  <div class="wrap">
+    <div class="eyebrow mono">5th anniversary</div>
+    <h2>Five years of the Annual Forum</h2>
+    <p>A look back at five years of bringing Canada’s energy modelling community together.</p>
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/7oN-47xDZPo?rel=0" title="Celebrating our 5th Annual Forum"
+        loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
   </div>
 </section>
 
@@ -1514,6 +1535,12 @@ function goTo(pageId){
   if(navLinks) navLinks.classList.remove('open');
   window.scrollTo(0,0);
   history.replaceState(null, '', '#' + pageId);
+}
+// Open a page, then scroll to one of its sections when an anchor id is given.
+function goToSection(pageId, anchorId){
+  goTo(pageId);
+  var el = anchorId ? document.getElementById(anchorId) : null;
+  if(el) el.scrollIntoView({behavior:'smooth'});
 }
 function toggleMobileNav(){
   var navLinks = document.getElementById('navLinks');
@@ -2685,7 +2712,9 @@ var AGENDA_DAY1 = [
   { id: "d1-s10", sponsor: { name: "Electricity Human Resources Canada (EHRC)", logo: "images/sponsor-02.png", url: "https://electricityhr.ca/" },
     time: "15:50 \u2013 17:00", title: "Session 4 \u2014 Value chains and industrial strength",
     desc: "Decarbonizing heavy industry and building the domestic supply chains and workforce the transition depends on are where competitiveness and economic opportunity are most at stake. This session puts industry practitioners alongside modellers to ask where Canada can build real strength." },
-  { id: "d1-s11", time: "17:00 \u2013 17:05", title: "Special Video" },
+  { id: "d1-s11", time: "17:00 \u2013 17:05", title: "Special Video",
+    desc: "A look back at five years of the EMH Annual Forum.",
+    link: { page: "home", anchor: "anniversary-video", text: "Watch the video \u2192" } },
   { id: "d1-s12", sponsor: { name: "ESMIA Consultants", logo: "images/sponsor-07.png", url: "https://www.esmia.ca/" },
     time: "17:05 \u2013 19:05", title: "5th - Anniversary Reception + Hall of Fame", desc: "Hall of Fame induction takes place during the reception.",
     link: { page: "halloffame", text: "Hall of Fame Induction \u2014 learn about the award \u2192" } },
@@ -2798,7 +2827,7 @@ function renderAgendaAccordion(containerId, sessions){
     var title = escapeHtml(s.title);
     var desc = s.desc ? escapeHtml(s.desc) : null;
     var speakers = s.id ? sessionSpeakersHtml(s.id) : '';
-    var linkHtml = s.link ? '<div class="acc-crosslink"><a onclick="goTo(\'' + s.link.page + '\')">' + escapeHtml(s.link.text) + '</a></div>' : '';
+    var linkHtml = s.link ? '<div class="acc-crosslink"><a onclick="goToSection(\'' + s.link.page + '\', \'' + (s.link.anchor || '') + '\')">' + escapeHtml(s.link.text) + '</a></div>' : '';
     if(desc){
       return '<div class="acc-entry" data-session="'+(s.id||'')+'">'
         + '<div class="acc-item" data-idx="'+i+'">'
